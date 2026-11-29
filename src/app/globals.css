@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf3e0;
+  --color-cream-deep: #f3e6c4;
+  --color-paper: #fffaf0;
+  --color-sun: #ffc93c;
+  --color-sun-soft: #ffe28f;
+  --color-ink: #151412;
+  --color-ink-soft: #3b362e;
+  --color-chilli: #e5533d;
+  --color-peach: #ffd5b0;
+  --color-sage: #d6e2b5;
+
+  --font-display: "Fraunces", "Baloo Da 2", Georgia, serif;
+  --font-sans: "DM Sans", "Hind Siliguri", system-ui, sans-serif;
+  --font-bn: "Baloo Da 2", "Hind Siliguri", sans-serif;
+  --font-hand: "Caveat", "Baloo Da 2", cursive;
+
+  --shadow-pop: 4px 4px 0 0 #151412;
+  --shadow-pop-lg: 7px 7px 0 0 #151412;
+  --shadow-pop-sm: 2px 2px 0 0 #151412;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 70;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+  button, a, input, textarea, select {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-chilli);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2.6s ease-in-out infinite; transform-origin: 50% 80%; }
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+.animate-marquee { animation: marquee 40s linear infinite; }
+.animate-pop-in { animation: pop-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-slide-in { animation: slide-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.marquee-pause:hover .animate-marquee { animation-play-state: paused; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.reveal[data-v="fade"] { transform: none; }
+.reveal[data-v="scale"] { transform: scale(0.96); }
+.reveal[data-v="left"] { transform: translateX(-28px); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- editorial bits ---------- */
+.hl {
+  background: linear-gradient(transparent 58%, var(--color-sun) 58% 94%, transparent 94%);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.link-underline {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.3s ease;
+}
+.group:hover .link-underline, .link-underline:hover, .link-underline:focus-visible { background-size: 100% 2px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.tilt-l { transform: rotate(-2deg); }
+.tilt-r { transform: rotate(2deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-float, .animate-wiggle, .animate-spin-slow, .animate-marquee, .animate-pop-in, .animate-slide-in {
+    animation: none !important;
+  }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
